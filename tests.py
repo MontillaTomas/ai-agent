@@ -1,26 +1,49 @@
 import unittest
 from functions.get_files_info import get_files_info
+from functions.get_file_content import get_file_content
 
 
 class TestGetFilesInfo(unittest.TestCase):
     def test_get_files_info_calculator_and_curr_dir(self):
         res = get_files_info("calculator", ".")
-        print("Result for current directory:")
+        print("\nResult for current directory:")
         print(res)
 
     def test_get_files_info_calculator_and_pkg(self):
         res = get_files_info("calculator", "pkg")
-        print("Result for 'pkg' directory:")
+        print("\nResult for 'pkg' directory:")
         print(res)
 
     def test_get_files_info_calulator_and_bin(self):
         res = get_files_info("calculator", "/bin")
-        print("Result for 'bin' directory:")
+        print("\nResult for 'bin' directory:")
         print("\t" + res)
 
     def test_get_files_info_calculator_and_outside_dir(self):
         res = get_files_info("calculator", "../")
-        print("Result for '../' directory:")
+        print("\nResult for '../' directory:")
+        print("\t" + res)
+
+
+class TestGetFileContent(unittest.TestCase):
+    def test_get_file_content_calculator_and_main(self):
+        res = get_file_content("calculator", "main.py")
+        print("\nResult for 'main.py' file:")
+        print(res)
+
+    def test_get_file_content_calculator_and_pkg_calculator(self):
+        res = get_file_content("calculator", "pkg/calculator.py")
+        print("\nResult for 'pkg/calculator.py' file:")
+        print(res)
+
+    def test_get_file_content_calculator_and_bin_cat(self):
+        res = get_file_content("calculator", "/bin/cat")
+        print("\nResult for '/bin/cat' file:")
+        print("\t" + res)
+
+    def test_get_file_content_calculator_and_pkg_does_not_exist(self):
+        res = get_file_content("calculator", "pkg/does_not_exist.py")
+        print("\nResult for 'pkg/does_not_exist.py' file:")
         print("\t" + res)
 
 
