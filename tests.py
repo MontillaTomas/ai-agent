@@ -1,6 +1,7 @@
 import unittest
 from functions.get_files_info import get_files_info
 from functions.get_file_content import get_file_content
+from functions.write_file import write_file
 
 
 class TestGetFilesInfo(unittest.TestCase):
@@ -45,6 +46,25 @@ class TestGetFileContent(unittest.TestCase):
         res = get_file_content("calculator", "pkg/does_not_exist.py")
         print("\nResult for 'pkg/does_not_exist.py' file:")
         print("\t" + res)
+
+
+class TestWriteFile(unittest.TestCase):
+    def test_write_file_within_directory(self):
+        res = write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum")
+        print("\nResult for writing to 'lorem.txt' file:")
+        print(res)
+
+    def test_write_file_creates_directories(self):
+        res = write_file(
+            "calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet"
+        )
+        print("\nResult for writing to 'pkg/morelorem.txt' file:")
+        print(res)
+
+    def test_write_file_outside_directory(self):
+        res = write_file("calculator", "/tmp/temp.txt", "this should not be allowed")
+        print("\nResult for writing to '/tmp/temp.txt' file:")
+        print(res)
 
 
 if __name__ == "__main__":
