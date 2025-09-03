@@ -2,6 +2,7 @@ import unittest
 from functions.get_files_info import get_files_info
 from functions.get_file_content import get_file_content
 from functions.write_file import write_file
+from functions.run_python_file import run_python_file
 
 
 class TestGetFilesInfo(unittest.TestCase):
@@ -64,6 +65,33 @@ class TestWriteFile(unittest.TestCase):
     def test_write_file_outside_directory(self):
         res = write_file("calculator", "/tmp/temp.txt", "this should not be allowed")
         print("\nResult for writing to '/tmp/temp.txt' file:")
+        print(res)
+
+
+class TestRunPythonFile(unittest.TestCase):
+    def test_run_python_file_success(self):
+        res = run_python_file("calculator", "main.py")
+        print("\nResult for running 'main.py' file:")
+        print(res)
+
+    def test_run_python_file_with_args(self):
+        res = run_python_file("calculator", "main.py", ["3 + 5"])
+        print("\nResult for running 'main.py' file with args:")
+        print(res)
+
+    def test_run_python_file_syntax_error(self):
+        res = run_python_file("calculator", "tests.py")
+        print("\nResult for running 'tests.py' file:")
+        print(res)
+
+    def test_run_python_file_outside_directory(self):
+        res = run_python_file("calculator", "../main.py")
+        print("\nResult for running '../main.py' file:")
+        print(res)
+
+    def test_run_python_file_nonexistent(self):
+        res = run_python_file("calculator", "nonexistent.py")
+        print("\nResult for running 'nonexistent.py' file:")
         print(res)
 
 
