@@ -3,11 +3,7 @@ import sys
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from functions.get_files_info import schema_get_files_info
-from functions.get_file_content import schema_get_file_content
-from functions.run_python_file import schema_run_python_file
-from functions.write_file import schema_write_file
-from functions.call_function import call_function
+from functions.call_function import call_function, available_functions
 
 system_prompt = """
 You are a helpful AI coding agent.
@@ -43,14 +39,11 @@ def main():
     ]
 
     client = genai.Client(api_key=api_key)
-    available_functions = types.Tool(
-        function_declarations=[
-            schema_get_files_info,
-            schema_get_file_content,
-            schema_write_file,
-            schema_run_python_file,
-        ]
-    )
+
+    generate_content(client, messages, verbose)
+
+
+def generate_content(client, messages, verbose):
     response = client.models.generate_content(
         model=model_name,
         contents=messages,
@@ -68,11 +61,6 @@ def main():
             raise ValueError("No response from function call")
         elif verbose:
             print(f"-> {function_call_result.parts[0].function_response.response}")
-
-    if verbose:
-        print(f"User prompt: {prompt}")
-        print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-        print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
 
 if __name__ == "__main__":
