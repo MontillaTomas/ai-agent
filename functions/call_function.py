@@ -42,9 +42,9 @@ def call_function(function_call_part: types.FunctionCall, verbose=False):
             ],
         )
 
-    function_result = function_to_call(
-        **function_call_part.args, working_directory=working_directory
-    )
+    args = dict(function_call_part.args)
+    args["working_directory"] = working_directory
+    function_result = function_to_call(**args)
 
     return types.Content(
         role="tool",
